@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarmDirect — Fresh From the Field</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- ============================
+     NOTIFICATION SYSTEM
+============================= -->
+<div id="notification-container" aria-live="polite"></div>
+
+<!-- ============================
+     NAVIGATION
+============================= -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <span class="logo-leaf">🌿</span>
+      <span class="logo-text">FarmDirect</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#products" class="nav-link">Market</a></li>
+      <li><a href="#farmers" class="nav-link">Farmers</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+        <span class="theme-icon">☀️</span>
+      </button>
+      <button class="cart-btn" id="cart-btn" aria-label="Shopping cart">
+        🛒 <span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <div class="auth-nav" id="auth-nav">
+        <button class="btn btn-outline" onclick="openModal('login-modal')">Login</button>
+        <button class="btn btn-primary" onclick="openModal('signup-modal')">Sign Up</button>
+      </div>
+      <div class="user-nav hidden" id="user-nav">
+        <div class="user-avatar" id="user-avatar-nav" onclick="toggleDropdown()">👤</div>
+        <div class="user-dropdown hidden" id="user-dropdown">
+          <a href="#dashboard" class="dropdown-item" onclick="showDashboard()">📊 Dashboard</a>
+          <a href="#" class="dropdown-item" onclick="openModal('farmer-modal')">🌾 Become a Farmer</a>
+          <a href="#" class="dropdown-item" onclick="logout()">🚪 Logout</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================
+     HERO SECTION
+============================= -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-pattern"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🌱 100% Locally Sourced</div>
+    <h1 class="hero-title">
+      Fresh From the<br/>
+      <em>Field to Your</em><br/>
+      Table
+    </h1>
+    <p class="hero-subtitle">Connect directly with local farmers. No middlemen, no markups — just honest, fresh food from the people who grow it.</p>
+    <div class="hero-cta">
+      <a href="#products" class="btn btn-primary btn-lg">Explore Market</a>
+      <a href="#farmers" class="btn btn-outline btn-lg">Meet Farmers</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" data-target="240">0</span><span class="stat-label">Local Farmers</span></div>
+      <div class="stat"><span class="stat-num" data-target="1800">0</span><span class="stat-label">Products Listed</span></div>
+      <div class="stat"><span class="stat-num" data-target="12000">0</span><span class="stat-label">Happy Customers</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="produce-float produce-1">🍅</div>
+    <div class="produce-float produce-2">🥦</div>
+    <div class="produce-float produce-3">🍎</div>
+    <div class="produce-float produce-4">🌽</div>
+    <div class="produce-float produce-5">🧅</div>
+    <div class="produce-float produce-6">🍓</div>
+    <div class="hero-img-circle">
+      <div class="hero-inner-circle">🌾</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CATEGORIES BAR
+============================= -->
+<section class="categories-bar">
+  <div class="container">
+    <div class="categories-scroll">
+      <button class="cat-chip active" data-cat="all">🌿 All</button>
+      <button class="cat-chip" data-cat="vegetables">🥕 Vegetables</button>
+      <button class="cat-chip" data-cat="fruits">🍑 Fruits</button>
+      <button class="cat-chip" data-cat="dairy">🥛 Dairy</button>
+      <button class="cat-chip" data-cat="organic">🌱 Organic</button>
+      <button class="cat-chip" data-cat="grains">🌾 Grains</button>
+      <button class="cat-chip" data-cat="herbs">🌿 Herbs</button>
+      <button class="cat-chip" data-cat="honey">🍯 Honey</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     PRODUCTS SECTION
+============================= -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Fresh Picks</div>
+      <h2 class="section-title">Today's Market</h2>
+      <p class="section-sub">Handpicked fresh produce available for direct order</p>
+    </div>
+    <div class="search-bar-container">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search for tomatoes, honey, milk…" aria-label="Search products" />
+        <button class="search-clear hidden" id="search-clear" aria-label="Clear search">✕</button>
+      </div>
+      <div class="sort-select-wrap">
+        <select id="sort-select" aria-label="Sort products">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A–Z</option>
+          <option value="rating-desc">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Dynamically injected -->
+    </div>
+    <div class="no-results hidden" id="no-results">
+      <div class="no-results-icon">🌾</div>
+      <h3>No products found</h3>
+      <p>Try adjusting your search or filter</p>
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn btn-outline" id="load-more-btn">Load More Products</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FEATURED FARMERS
+============================= -->
+<section class="farmers-section" id="farmers">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Our Community</div>
+      <h2 class="section-title">Meet the Farmers</h2>
+      <p class="section-sub">Real people. Real land. Real food.</p>
+    </div>
+    <div class="farmers-grid" id="farmers-grid">
+      <!-- Dynamically injected -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     HOW IT WORKS
+============================= -->
+<section class="how-section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Simple Process</div>
+      <h2 class="section-title">Farm to Table in 3 Steps</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-icon">🔍</div>
+        <h3>Browse & Discover</h3>
+        <p>Explore hundreds of fresh products from local farmers near you. Filter by category, price, or farm.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon">🛒</div>
+        <h3>Order Directly</h3>
+        <p>Add to cart and place your order directly with the farmer — no middlemen, no extra markup.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon">🚜</div>
+        <h3>Fresh Delivery</h3>
+        <p>Receive your produce fresh from the farm, often harvested the same day as your order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     TESTIMONIALS
+============================= -->
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Community Voices</div>
+      <h2 class="section-title">What People Say</h2>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid">
+      <!-- Dynamically injected -->
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     CONTACT SECTION
+============================= -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag">Get in Touch</div>
+        <h2 class="section-title">Let's Talk</h2>
+        <p>Questions about orders, partnerships, or farming? We'd love to hear from you.</p>
+        <div class="contact-details">
+          <div class="contact-item">📍 <span>123 Farm Lane, Green Valley, CA 94102</span></div>
+          <div class="contact-item">📞 <span>+1 (555) FARM-DIR</span></div>
+          <div class="contact-item">✉️ <span>hello@farmdirect.com</span></div>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" name="name" placeholder="Jane Doe" autocomplete="name" />
+            <span class="form-error" id="c-name-error"></span>
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email</label>
+            <input type="email" id="c-email" name="email" placeholder="jane@example.com" autocomplete="email" />
+            <span class="form-error" id="c-email-error"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="c-subject">Subject</label>
+          <input type="text" id="c-subject" name="subject" placeholder="How can we help?" />
+          <span class="form-error" id="c-subject-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message" rows="5" placeholder="Tell us more…"></textarea>
+          <span class="form-error" id="c-message-error"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message 📨</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     FOOTER
+============================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-leaf">🌿</span>
+          <span class="logo-text">FarmDirect</span>
+        </div>
+        <p>Connecting local farmers with conscious consumers since 2024. Fresh, honest, direct.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Market</a></li>
+          <li><a href="#farmers">Farmers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#products">🥕 Vegetables</a></li>
+          <li><a href="#products">🍑 Fruits</a></li>
+          <li><a href="#products">🥛 Dairy</a></li>
+          <li><a href="#products">🍯 Honey & Jams</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Fresh Updates</h4>
+        <p>Get notified about new products and local harvests.</p>
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <input type="email" id="nl-email" placeholder="your@email.com" aria-label="Newsletter email" />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <span class="form-error" id="nl-error"></span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 FarmDirect. Made with 🌿 for local communities.</p>
+      <p class="footer-credit">Prompt by <a href="https://ruben.substack.com/subscribe" target="_blank">Ruben Hassid</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================
+     CART SIDEBAR
+============================= -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <!-- Dynamic -->
+  </div>
+  <div class="cart-empty hidden" id="cart-empty">
+    <div class="cart-empty-icon">🛒</div>
+    <p>Your cart is empty</p>
+    <a href="#products" class="btn btn-primary" onclick="closeCart()">Start Shopping</a>
+  </div>
+  <div class="cart-footer" id="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total">$0.00</span>
+    </div>
+    <button class="btn btn-primary btn-full" onclick="checkout()">Checkout →</button>
+    <button class="btn btn-outline btn-full" onclick="clearCart()">Clear Cart</button>
+  </div>
+</aside>
+
+<!-- ============================
+     DASHBOARD MODAL
+============================= -->
+<div class="modal-overlay hidden" id="dashboard-overlay" onclick="closeDashboard()"></div>
+<div class="modal-panel dashboard-panel hidden" id="dashboard-panel">
+  <div class="dashboard-header">
+    <h2>📊 My Dashboard</h2>
+    <button onclick="closeDashboard()" class="modal-close-btn" aria-label="Close dashboard">✕</button>
+  </div>
+  <div class="dashboard-tabs">
+    <button class="dash-tab active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+    <button class="dash-tab" data-tab="orders" onclick="switchTab('orders')">Orders</button>
+    <button class="dash-tab" data-tab="profile" onclick="switchTab('profile')">Profile</button>
+  </div>
+  <div class="dashboard-content" id="dashboard-content">
+    <!-- Dynamic -->
+  </div>
+</div>
+
+<!-- ============================
+     MODALS
+============================= -->
+
+<!-- Login Modal -->
+<div class="modal-overlay hidden" id="login-overlay" onclick="closeModal('login-modal')"></div>
+<div class="modal hidden" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+  <button class="modal-close" onclick="closeModal('login-modal')" aria-label="Close">✕</button>
+  <div class="modal-brand">🌿 FarmDirect</div>
+  <h2 id="login-title">Welcome Back</h2>
+  <p class="modal-sub">Sign in to your account</p>
+  <form id="login-form" novalidate>
+    <div class="form-group">
+      <label for="l-email">Email</label>
+      <input type="email" id="l-email" name="email" placeholder="jane@example.com" autocomplete="email" />
+      <span class="form-error" id="l-email-error"></span>
+    </div>
+    <div class="form-group">
+      <label for="l-password">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="l-password" name="password" placeholder="••••••••" autocomplete="current-password" />
+        <button type="button" class="pw-toggle" onclick="togglePw('l-password')" aria-label="Toggle password">👁</button>
+      </div>
+      <span class="form-error" id="l-password-error"></span>
+    </div>
+    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+  </form>
+  <p class="modal-switch">Don't have an account? <a href="#" onclick="switchModal('login-modal','signup-modal')">Sign Up</a></p>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal-overlay hidden" id="signup-overlay" onclick="closeModal('signup-modal')"></div>
+<div class="modal hidden" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title">
+  <button class="modal-close" onclick="closeModal('signup-modal')" aria-label="Close">✕</button>
+  <div class="modal-brand">🌿 FarmDirect</div>
+  <h2 id="signup-title">Create Account</h2>
+  <p class="modal-sub">Join the FarmDirect community</p>
+  <form id="signup-form" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="s-fname">First Name</label>
+        <input type="text" id="s-fname" name="fname" placeholder="Jane" autocomplete="given-name" />
+        <span class="form-error" id="s-fname-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="s-lname">Last Name</label>
+        <input type="text" id="s-lname" name="lname" placeholder="Doe" autocomplete="family-name" />
+        <span class="form-error" id="s-lname-error"></span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="s-email">Email</label>
+      <input type="email" id="s-email" name="email" placeholder="jane@example.com" autocomplete="email" />
+      <span class="form-error" id="s-email-error"></span>
+    </div>
+    <div class="form-group">
+      <label for="s-password">Password</label>
+      <div class="password-wrap">
+        <input type="password" id="s-password" name="password" placeholder="Min 8 characters" autocomplete="new-password" />
+        <button type="button" class="pw-toggle" onclick="togglePw('s-password')" aria-label="Toggle password">👁</button>
+      </div>
+      <span class="form-error" id="s-password-error"></span>
+      <div class="pw-strength" id="pw-strength-bar">
+        <div class="pw-bar"></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="s-confirm">Confirm Password</label>
+      <div class="password-wrap">
+        <input type="password" id="s-confirm" name="confirm" placeholder="Repeat password" autocomplete="new-password" />
+        <button type="button" class="pw-toggle" onclick="togglePw('s-confirm')" aria-label="Toggle password">👁</button>
+      </div>
+      <span class="form-error" id="s-confirm-error"></span>
+    </div>
+    <label class="checkbox-label">
+      <input type="checkbox" id="s-terms" />
+      I agree to the <a href="#">Terms of Service</a>
+    </label>
+    <span class="form-error" id="s-terms-error"></span>
+    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+  </form>
+  <p class="modal-switch">Already have an account? <a href="#" onclick="switchModal('signup-modal','login-modal')">Sign In</a></p>
+</div>
+
+<!-- Farmer Registration Modal -->
+<div class="modal-overlay hidden" id="farmer-overlay" onclick="closeModal('farmer-modal')"></div>
+<div class="modal modal-wide hidden" id="farmer-modal" role="dialog" aria-modal="true" aria-labelledby="farmer-title">
+  <button class="modal-close" onclick="closeModal('farmer-modal')" aria-label="Close">✕</button>
+  <div class="modal-brand">🌾 FarmDirect</div>
+  <h2 id="farmer-title">Register as a Farmer</h2>
+  <p class="modal-sub">Join our network of trusted local growers</p>
+  <form id="farmer-form" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="f-name">Farm Name</label>
+        <input type="text" id="f-name" name="farmname" placeholder="Green Acres Farm" />
+        <span class="form-error" id="f-name-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="f-owner">Owner Name</label>
+        <input type="text" id="f-owner" name="owner" placeholder="John Smith" />
+        <span class="form-error" id="f-owner-error"></span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="f-phone">Phone</label>
+        <input type="tel" id="f-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+        <span class="form-error" id="f-phone-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="f-location">Location / City</label>
+        <input type="text" id="f-location" name="location" placeholder="Green Valley, CA" />
+        <span class="form-error" id="f-location-error"></span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="f-acres">Farm Size (acres)</label>
+        <input type="number" id="f-acres" name="acres" placeholder="e.g. 25" min="0" />
+        <span class="form-error" id="f-acres-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="f-type">Farm Type</label>
+        <select id="f-type" name="type">
+          <option value="">Select type…</option>
+          <option>Vegetable Farm</option>
+          <option>Fruit Orchard</option>
+          <option>Dairy Farm</option>
+          <option>Mixed Farm</option>
+          <option>Organic Farm</option>
+          <option>Herb Garden</option>
+          <option>Apiary (Bees)</option>
+        </select>
+        <span class="form-error" id="f-type-error"></span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="f-bio">Farm Description</label>
+      <textarea id="f-bio" name="bio" rows="3" placeholder="Tell customers about your farm, practices, and values…"></textarea>
+      <span class="form-error" id="f-bio-error"></span>
+    </div>
+    <label class="checkbox-label">
+      <input type="checkbox" id="f-organic" name="organic" />
+      We are certified organic
+    </label>
+    <button type="submit" class="btn btn-primary btn-full">Register Farm 🌾</button>
+  </form>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-overlay hidden" id="product-overlay" onclick="closeModal('product-modal')"></div>
+<div class="modal modal-wide hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+  <button class="modal-close" onclick="closeModal('product-modal')" aria-label="Close">✕</button>
+  <div id="product-modal-content"><!-- Dynamic --></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
